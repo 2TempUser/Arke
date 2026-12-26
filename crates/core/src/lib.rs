@@ -141,6 +141,7 @@ pub mod net;
 pub mod once;
 pub mod pace;
 pub mod path;
+pub mod path_set;
 pub mod pdf_text;
 pub mod photo_meta;
 mod pinyin;
