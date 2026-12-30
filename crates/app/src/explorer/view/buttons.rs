@@ -147,7 +147,7 @@ pub(crate) fn caption_buttons(window: &Window) -> impl IntoElement {
 /// area).
 pub(in crate::explorer) fn caption_group(window: &Window) -> gpui::Div {
     let maximized = window.is_maximized();
-    let gap = theme::s_2();
+    let gap = gpui::Pixels::ZERO;
     let button = |id: &'static str, icon: Icon, area: WindowControlArea, close: bool| {
         div()
             .id(id)
@@ -170,12 +170,12 @@ pub(in crate::explorer) fn caption_group(window: &Window) -> gpui::Div {
                 _ => window.remove_window(),
             })
             .group(id)
-            .size(theme::h_ctl())
+            .w(theme::scaled_px(46.))
+            .h(theme::h_bar())
             .flex()
             .flex_none()
             .items_center()
             .justify_center()
-            .rounded(theme::r_8())
             .map(|button| {
                 #[cfg(target_family = "wasm")]
                 let button = button.on_click(move |_, _, _| crate::web::caption(area));

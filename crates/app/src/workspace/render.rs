@@ -483,21 +483,6 @@ impl Workspace {
                 },
             },
         };
-        // Tabs in the title bar: the window's title row (tabs, window buttons) is over whatever
-        // the tab shows, which then has no title row of its own (`title_bar.rs`).
-        let content = if Self::tabs_in_title(cx) {
-            div()
-                .flex()
-                .flex_col()
-                .flex_1()
-                .min_w_0()
-                .h_full()
-                .child(self.render_title_tabs(window, cx))
-                .child(div().flex().flex_1().min_h_0().child(content))
-                .into_any_element()
-        } else {
-            content
-        };
         // While the layout editor is open, its dock under the content, which it pushes up
         // (`edit_layout.rs`).
         let content = match self.render_layout_dock(window, cx) {
@@ -526,15 +511,29 @@ impl Workspace {
         } else {
             left.into_any_element()
         };
-        div()
+        let body = div()
             .relative()
             .flex()
             .flex_1()
             .min_h_0()
             .child(left)
             .child(content)
-            .when(!gone, |d| d.children(self.render_sidebar_edge(cx)))
-            .into_any_element()
+            .when(!gone, |d| d.children(self.render_sidebar_edge(cx)));
+        // Tabs in the title bar: span the full window width above the sidebar and content, like
+        // Chrome and Windows 11 File Explorer.
+        if Self::tabs_in_title(cx) {
+            div()
+                .relative()
+                .flex()
+                .flex_col()
+                .flex_1()
+                .min_h_0()
+                .child(self.render_title_tabs(window, cx))
+                .child(body)
+                .into_any_element()
+        } else {
+            body.into_any_element()
+        }
     }
 
     /// The window's status bar for screen readers (#795): the active pane's status row, as one
