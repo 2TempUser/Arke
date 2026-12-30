@@ -134,7 +134,7 @@ fn tabs_in_the_title_bar_share_its_row(cx: &mut TestAppContext) {
     assert!(drag.left() >= plus.right() - px(0.5), "then the drag area");
     assert!(drag.size.width >= theme::scaled_px(48.) - px(0.5));
     assert!(
-        near(bounds(cx, "title-end").right(), px(1500.), 1.),
+        near(bounds(cx, "win-close").right(), px(1500.), 1.),
         "the window buttons end the row"
     );
     assert!(!drawn(cx, "filter-box"), "no search box in the title row");
@@ -587,7 +587,7 @@ fn a_narrow_window_keeps_the_drag_area(cx: &mut TestAppContext) {
             bounds(cx, "title-drag").size.width >= theme::scaled_px(48.) - px(0.5),
             "the drag area keeps its room"
         );
-        assert!(near(bounds(cx, "title-end").right(), px(720.), 1.));
+        assert!(near(bounds(cx, "win-close").right(), px(720.), 1.));
         assert!(
             drawn(cx, "all-tabs"),
             "the tabs don't all fit: the list shows"
@@ -631,7 +631,7 @@ fn the_empty_title_bar_is_left_to_the_system(cx: &mut TestAppContext) {
     let (ws, _view, cx) = open_in_title(cx, 1200., NavPlace::SidebarTop);
     let drag = bounds(cx, "title-drag");
     let at = drag.center();
-    for control in ["open-workspaces", "tab-strip", "strip-new-tab", "title-end"] {
+    for control in ["open-workspaces", "tab-strip", "strip-new-tab", "win-close"] {
         if let Some(b) = cx.debug_bounds(control) {
             assert!(!b.contains(&at), "{control} covers the drag area");
         }
